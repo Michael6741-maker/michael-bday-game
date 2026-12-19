@@ -1,0 +1,128 @@
+#lockfire-root {
+  --bg: #07090d;
+  --panel: rgba(10, 14, 22, 0.88);
+  --line: rgba(255, 196, 92, 0.35);
+  --gold: #ffc45c;
+  --cyan: #6ee7ff;
+  --text: #eef3ff;
+  --muted: #9aa6bd;
+  --danger: #ff5d6c;
+}
+
+#lockfire-root, #lockfire-root * { box-sizing: border-box; }
+#lockfire-root { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: "Segoe UI", "Trebuchet MS", sans-serif; z-index: 40; }
+#lockfire-root canvas { display: block; width: 100%; height: 100%; }
+#lockfire-root .games-link { display: inline-block; margin-top: 10px; color: var(--gold); text-decoration: none; font-size: 14px; }
+
+#lockfire-root .screen {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 196, 92, 0.12), transparent 40%), rgba(5, 7, 12, 0.72);
+  z-index: 20;
+}
+#lockfire-root .hidden { display: none !important; }
+
+#lockfire-root .menu-card {
+  width: min(720px, calc(100% - 32px));
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+}
+#lockfire-root .menu-card.compact { width: min(420px, calc(100% - 32px)); }
+#lockfire-root .eyebrow { letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-size: 12px; margin: 0 0 8px; }
+#lockfire-root h1 { margin: 0; font-size: 64px; letter-spacing: 0.12em; }
+#lockfire-root h2 { margin: 0 0 12px; }
+#lockfire-root .lede, #lockfire-root .hint, #lockfire-root .menu-card p { color: var(--muted); line-height: 1.45; }
+#lockfire-root .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+#lockfire-root label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+#lockfire-root select, #lockfire-root button, #lockfire-root input[type="range"] { width: 100%; }
+#lockfire-root select, #lockfire-root button {
+  background: #121826; color: var(--text); border: 1px solid #2a354c; padding: 10px 12px; font: inherit;
+}
+#lockfire-root button { cursor: pointer; }
+#lockfire-root button.primary { background: linear-gradient(180deg, #ffd27a, #e09a2b); color: #1a1206; font-weight: 700; border: 0; margin-top: 8px; }
+#lockfire-root button + button { margin-top: 8px; }
+#lockfire-root .skin-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#lockfire-root .skin-chip {
+  border: 1px solid #31405c; background: #101624; color: var(--text); padding: 8px 10px; cursor: pointer; font-size: 13px;
+}
+#lockfire-root .skin-chip.active { border-color: var(--gold); color: var(--gold); }
+#lockfire-root .fight-panel { margin-top: 14px; padding-top: 12px; border-top: 1px solid #2a354c; }
+#lockfire-root .fight-list { display: grid; gap: 8px; margin-top: 10px; }
+#lockfire-root .fight-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #101624; border: 1px solid #31405c; padding: 8px 10px; }
+#lockfire-root .fight-row button { width: auto; margin: 0; }
+#lockfire-root #fight-status { min-height: 1.2em; margin: 8px 0 0; }
+
+#lockfire-root #hud { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+#lockfire-root #hud.scoped .hud-bottom, #lockfire-root #hud.scoped .hud-top, #lockfire-root #hud.scoped #killfeed { opacity: 0; }
+#lockfire-root #crosshair {
+  position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%);
+}
+#lockfire-root #crosshair::before, #lockfire-root #crosshair::after {
+  content: ""; position: absolute; background: rgba(255, 255, 255, 0.95); box-shadow: 0 0 2px #000;
+}
+#lockfire-root #crosshair::before { width: 8px; height: 1.5px; left: 0; top: 3.25px; }
+#lockfire-root #crosshair::after { width: 1.5px; height: 8px; left: 3.25px; top: 0; }
+#lockfire-root #hitmarker { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 22px; text-shadow: 0 0 8px #000; }
+
+#lockfire-root .hud-top, #lockfire-root .hud-bottom { position: absolute; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
+#lockfire-root .hud-top { top: 18px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+#lockfire-root .hud-bottom { bottom: 22px; }
+#lockfire-root .stat { min-width: 220px; }
+#lockfire-root .stat span { color: var(--muted); font-size: 12px; }
+#lockfire-root .bar { height: 10px; background: #1a2233; margin: 6px 0; border: 1px solid #31405c; }
+#lockfire-root .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #3ee0a0, #b6ff7a); }
+#lockfire-root .weapon-readout { text-align: right; min-width: 180px; }
+#lockfire-root #weapon-name { font-size: 22px; }
+#lockfire-root #ammo-mag { font-size: 32px; line-height: 1.1; color: var(--text); }
+#lockfire-root #ammo-reserve { font-size: 18px; color: var(--muted); }
+#lockfire-root #killfeed { position: absolute; top: 52px; right: 24px; text-align: right; font-size: 13px; color: #d7e4ff; }
+#lockfire-root #lock-banner, #lockfire-root #reload-banner {
+  position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%);
+  background: rgba(0,0,0,0.55); padding: 8px 12px; border: 1px solid var(--line);
+}
+
+#lockfire-root #wheel { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,0.45); z-index: 12; }
+#lockfire-root .wheel-card { width: min(860px, calc(100% - 24px)); background: var(--panel); border: 1px solid var(--line); padding: 18px; }
+#lockfire-root #wheel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+#lockfire-root .wheel-item { background: #121826; border: 1px solid #2a354c; padding: 10px; cursor: pointer; }
+#lockfire-root .wheel-item.active { border-color: var(--cyan); color: var(--cyan); }
+#lockfire-root .wheel-item small { display: block; color: var(--muted); }
+
+#lockfire-root #scope-overlay { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: radial-gradient(circle at center, transparent 0 28%, rgba(0,0,0,0.92) 32%); }
+#lockfire-root .scope-ring { position: absolute; left: 50%; top: 50%; width: min(72vh, 72vw); height: min(72vh, 72vw); transform: translate(-50%, -50%); border: 10px solid #0b0d10; border-radius: 50%; box-shadow: inset 0 0 0 2px #3a4458, 0 0 0 999px rgba(0,0,0,0.35); }
+#lockfire-root .scope-cross { position: absolute; inset: 0; }
+#lockfire-root .scope-cross i { position: absolute; background: rgba(20, 20, 20, 0.9); }
+#lockfire-root .scope-cross .h { left: 18%; right: 18%; top: 50%; height: 2px; }
+#lockfire-root .scope-cross .v { top: 18%; bottom: 18%; left: 50%; width: 2px; }
+#lockfire-root .scope-cross .dot { width: 6px; height: 6px; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: #d23; }
+
+#lockfire-root #optic-overlay {
+  position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  background: radial-gradient(circle at center, transparent 0 16%, rgba(0,0,0,0.72) 22%, rgba(0,0,0,0.96) 38%);
+}
+#lockfire-root .optic-ring {
+  position: absolute; left: 50%; top: 50%; width: min(42vh, 42vw); height: min(42vh, 42vw);
+  transform: translate(-50%, -50%); border: 8px solid #11151c; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #4a5568;
+}
+#lockfire-root #iron-overlay { position: absolute; inset: 0; z-index: 9; pointer-events: none; }
+#lockfire-root #iron-overlay i { position: absolute; background: #111; box-shadow: 0 0 0 1px #888; }
+#lockfire-root #iron-overlay .rear { left: 50%; top: calc(50% + 18px); width: 28px; height: 10px; transform: translateX(-50%); clip-path: polygon(0 100%, 18% 0, 82% 0, 100% 100%, 78% 100%, 68% 28%, 32% 28%, 22% 100%); }
+#lockfire-root #iron-overlay .front { left: 50%; top: calc(50% - 10px); width: 3px; height: 16px; transform: translateX(-50%); }
+
+#lockfire-root #ads-reticle {
+  position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 70, 70, 0.95); border-radius: 50%; z-index: 9; pointer-events: none;
+  box-shadow: 0 0 8px rgba(255, 60, 60, 0.8);
+}
+
+#lockfire-root #flash-overlay, #lockfire-root #hurt-overlay, #lockfire-root #freeze-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 11; opacity: 0; }
+#lockfire-root #flash-overlay { background: #fff; }
+#lockfire-root #hurt-overlay { background: radial-gradient(circle, transparent 40%, rgba(180, 0, 0, 0.55)); }
+#lockfire-root #freeze-overlay { background: rgba(140, 210, 255, 0.18); }
+
+@media (max-width: 720px) {
+  #lockfire-root h1 { font-size: 42px; }
+  #lockfire-root .menu-grid { grid-template-columns: 1fr; }
+}

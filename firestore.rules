@@ -96,5 +96,18 @@ service cloud.firestore {
     match /chats/{pairId}/messages/{messageId} {
       allow read, write: if true;
     }
+
+    // Lockfire fights: logged-in site accounts host and join from the game menu.
+    match /lockfireRooms/{roomId} {
+      allow read, write: if true;
+
+      match /players/{playerId} {
+        allow read, write: if true;
+      }
+
+      match /events/{eventId} {
+        allow read, write: if true;
+      }
+    }
   }
 }

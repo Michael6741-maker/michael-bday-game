@@ -42,6 +42,15 @@ export const GAMES: GameDefinition[] = [
     gradient: 'from-sky-600 to-indigo-700',
     status: 'live',
   },
+  {
+    id: 'lockfire',
+    title: 'Lockfire',
+    tagline: 'Mouse-lock arena shooter with a full arsenal.',
+    href: '/lockfire',
+    emoji: '🎯',
+    gradient: 'from-amber-500 to-orange-700',
+    status: 'live',
+  },
 ];
 
 /** Route of the default game, used as the post-login landing target. */
