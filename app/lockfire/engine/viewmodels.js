@@ -291,19 +291,19 @@ export function createViewmodel(weapon, skinId) {
       break;
     }
     case "bow": {
-      add(cyl(0.022, 0.16, pal.grip, {}, 7), 0, 0, -0.1);
-      add(box(0.026, 0.18, 0.026, pal.body), 0, 0.14, -0.12, -0.25);
-      add(box(0.026, 0.18, 0.026, pal.body), 0, -0.14, -0.12, 0.25);
-      add(box(0.022, 0.14, 0.022, pal.body), 0, 0.28, -0.16, -0.55);
-      add(box(0.022, 0.14, 0.022, pal.body), 0, -0.28, -0.16, 0.55);
-      add(box(0.028, 0.028, 0.028, pal.metal), 0, 0.36, -0.2);
-      add(box(0.028, 0.028, 0.028, pal.metal), 0, -0.36, -0.2);
-      parts.string = add(box(0.008, 0.7, 0.008, 0xeeeeee), 0, 0, -0.02);
-      parts.string.userData.restZ = -0.02;
-      add(cyl(0.008, 0.34, pal.body, {}, 6), 0, 0.0, -0.22, Math.PI / 2);
-      const tip = cone(0.026, 0.07, pal.metal, {}, 4);
+      add(box(0.04, 0.16, 0.04, pal.grip), 0, 0, -0.1);
+      add(box(0.03, 0.16, 0.03, pal.body), 0, 0.15, -0.12);
+      add(box(0.03, 0.16, 0.03, pal.body), 0, -0.15, -0.12);
+      add(box(0.026, 0.12, 0.026, pal.body), 0, 0.28, -0.16);
+      add(box(0.026, 0.12, 0.026, pal.body), 0, -0.28, -0.16);
+      add(box(0.03, 0.03, 0.03, pal.metal), 0, 0.35, -0.18);
+      add(box(0.03, 0.03, 0.03, pal.metal), 0, -0.35, -0.18);
+      parts.string = add(box(0.008, 0.68, 0.008, 0xeeeeee), 0, 0, -0.04);
+      parts.string.userData.restZ = -0.04;
+      add(cyl(0.008, 0.32, pal.body, {}, 6), 0, 0.0, -0.22, Math.PI / 2);
+      const tip = cone(0.024, 0.07, pal.metal, {}, 4);
       tip.rotation.x = -Math.PI / 2;
-      add(tip, 0, 0, -0.42);
+      add(tip, 0, 0, -0.4);
       break;
     }
     case "flamethrower": {
@@ -370,11 +370,11 @@ export function createViewmodel(weapon, skinId) {
       break;
     }
     case "scythe": {
-      add(cyl(0.018, 0.62, pal.body, {}, 7), 0.02, 0.02, -0.08, 0.35, 0, 0.15);
-      add(box(0.045, 0.045, 0.05, pal.accent), 0.0, 0.28, -0.2);
-      add(box(0.02, 0.08, 0.28, pal.metal), -0.08, 0.26, -0.28, 0.1, 0, 0.7);
-      add(box(0.016, 0.05, 0.2, pal.metal), -0.18, 0.16, -0.34, 0.25, 0, 1.05);
-      add(box(0.012, 0.03, 0.1, pal.metal), -0.24, 0.06, -0.38, 0.4, 0, 1.3);
+      add(cyl(0.02, 0.72, pal.body, {}, 7), 0.1, 0.04, -0.14);
+      add(box(0.05, 0.05, 0.05, pal.accent), 0.1, 0.4, -0.14);
+      add(box(0.24, 0.045, 0.05, pal.metal), -0.04, 0.4, -0.16);
+      add(box(0.16, 0.04, 0.04, pal.metal), -0.2, 0.34, -0.18, 0, 0, 0.5);
+      add(box(0.1, 0.03, 0.03, pal.metal), -0.28, 0.26, -0.2, 0, 0, 0.9);
       break;
     }
     case "chainsaw": {
